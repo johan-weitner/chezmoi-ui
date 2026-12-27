@@ -1,7 +1,7 @@
 import { configureStore, createSlice } from "@reduxjs/toolkit";
 import { useDispatch, useSelector } from "react-redux";
 
-const PAGE_SIZE = Number.parseInt(import.meta.env.VITE_PAGE_SIZE, 10);
+const PAGE_SIZE = Number.parseInt(import.meta.env.VITE_PAGE_SIZE, 10) || 20;
 export const MAIN_VIEWS = ["apps", "groups", "tags", "settings"];
 
 const initialState = {

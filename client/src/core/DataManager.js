@@ -32,7 +32,6 @@ import { usePageManager } from "./PageManager";
 
 export const useDataManager = () => {
 	const { dispatch } = store;
-	const { page, pageCount } = getState();
 	const PAGE_SIZE = Number.parseInt(import.meta.env.VITE_PAGE_SIZE) || 20;
 	const { gotoPage, getPageContent } = usePageManager();
 	const { seedGroups } = useGroupManager();
@@ -121,6 +120,7 @@ export const useDataManager = () => {
 				const newPage = pageContent.filter((app) => app.id !== appId);
 				dispatch(setAppCollection(newList));
 				dispatch(setPageContent(newPage));
+				dispatch(setTotalCount(getState().totalCount - 1));
 				toggleLoading(false);
 				toast.success("App deleted successfully");
 			})
@@ -172,7 +172,6 @@ export const useDataManager = () => {
 
 	const saveNewItem = (app, tagIds, groups) => {
 		dispatch(setIsLoading(true));
-		const pageContent = getState().pageContent;
 		saveNewApp({
 			...app,
 			appTags: tagIds || [],
@@ -181,9 +180,16 @@ export const useDataManager = () => {
 		})
 			.then((newApp) => {
 				log.debug("DataManager: saveNewItem: ", newApp);
-				dispatch(setAppCollection([...getState().appCollection, newApp]));
-				if (page === pageCount.length) {
-					dispatch(setPageContent([...pageContent, newApp]));
+				const { appCollection, page, pageSize, totalCount } = getState();
+				const apps = [...appCollection, newApp];
+				const pageCount = Math.ceil(apps.length / pageSize);
+				dispatch(setAppCollection(apps));
+				// Count up, as the list may be without the finished apps
+				dispatch(setTotalCount(totalCount + 1));
+				dispatch(setPageCount(pageCount));
+				// The new app is added at the end, so only the last page shows it
+				if (page === pageCount) {
+					dispatch(setPageContent(apps.slice((page - 1) * pageSize)));
 				}
 				toggleLoading(false);
 				toast.success("App successfully added");
@@ -210,15 +216,17 @@ export const useDataManager = () => {
 
 	const updateAllowedTags = async (tags) => {
 		dispatch(setIsLoading(true));
-		updateTagWhiteList(tags)
+		return updateTagWhiteList(tags)
 			.then((newTags) => {
 				dispatch(setAllowedTags(newTags));
 				return newTags;
 			})
 			.catch((err) => {
-				dispatch(setIsLoading(false));
 				log.log("DataManager: Error updating tag list: ", err);
 				toast.error("Error adding tag");
+			})
+			.finally(() => {
+				dispatch(setIsLoading(false));
 			});
 	};
 

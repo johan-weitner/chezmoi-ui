@@ -67,8 +67,7 @@ describe("selectors", () => {
 	});
 
 	it("should select page content", () => {
-		const expected = [];
-		expect(selectors.selectPageContent()).toEqual(expected);
+		expect(selectors.selectPageContent()).toEqual(mockState.appCollection);
 	});
 
 	it("should return current index", () => {

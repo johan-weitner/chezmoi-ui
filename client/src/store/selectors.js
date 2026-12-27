@@ -1,7 +1,7 @@
 import { findIndexByKey } from "api/helpers";
 import { createSelector } from "reselect";
 
-const PAGE_SIZE = import.meta.env.VITE_PAGE_SIZE;
+const PAGE_SIZE = Number.parseInt(import.meta.env.VITE_PAGE_SIZE, 10) || 20;
 const DEBUG = import.meta.env.VITE_DEBUG_MODE === "true";
 
 import { filterModel } from "api/filterApi";
@@ -55,12 +55,9 @@ export const getNextKey = () => {
 export const selectPageContent = () => {
 	const { appCollection, page, inReverse } = getState();
 	const skip = page < 2 ? 0 : (page - 1) * PAGE_SIZE;
-	const cutoff = skip + Number.parseInt(PAGE_SIZE, 10);
+	const cutoff = skip + PAGE_SIZE;
 	const slice =
-		(Array.isArray(appCollection) &&
-			appCollection.length > 20 &&
-			appCollection.slice(skip, cutoff)) ||
-		[];
+		(Array.isArray(appCollection) && appCollection.slice(skip, cutoff)) || [];
 	dispatch(
 		setSelectedAppKey(inReverse ? slice[slice.length - 1]?.key : slice[0]?.key),
 	);
