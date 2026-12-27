@@ -57,7 +57,9 @@ const TagSection = (props) => {
 
 	const saveTagListChanges = (tags) => {
 		updateAllowedTags(tags).then((newTags) => {
-			setTagList(newTags);
+			// No tags means the update failed: keep the editor open
+			if (!newTags) return;
+			setTagList(newTags.map((tag) => tag.name));
 			setEditTagList(false);
 		});
 	};

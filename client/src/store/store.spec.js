@@ -41,7 +41,7 @@ describe("Redux Store", () => {
 		expect(state.pageCount).toBe(0);
 		expect(state.pageContent).toBeNull();
 		expect(state.pageSize).toBe(
-			Number.parseInt(import.meta.env.VITE_PAGE_SIZE, 10),
+			Number.parseInt(import.meta.env.VITE_PAGE_SIZE, 10) || 20,
 		);
 		expect(state.inReverse).toBe(false);
 		expect(state.activeFilter).toBeNull();

@@ -3,6 +3,7 @@ import {
 	fetchAppGroups,
 	getAllApps,
 	getAllTags,
+	saveNewApp,
 	updateTagWhiteList,
 } from "api/fetchApi";
 import { selectPageContent } from "store/selectors";
@@ -10,6 +11,7 @@ import {
 	getState,
 	setAllowedTags,
 	setAppCollection,
+	setIsLoading,
 	setPage,
 	setPageContent,
 	setPageCount,
@@ -116,13 +118,53 @@ describe("useDataManager", () => {
 		const { deleteItem } = useDataManager();
 		const appId = 1;
 		const apps = [{ id: 1, name: "App1" }];
-		getState.mockReturnValue({ appCollection: apps, pageContent: apps });
+		getState.mockReturnValue({
+			appCollection: apps,
+			pageContent: apps,
+			totalCount: 5,
+		});
+		deleteApp.mockResolvedValue(apps[0]);
 
 		await deleteItem(appId);
 
 		expect(deleteApp).toHaveBeenCalledWith(appId);
 		expect(dispatch).toHaveBeenCalledWith(setAppCollection([]));
 		expect(dispatch).toHaveBeenCalledWith(setPageContent([]));
+		expect(dispatch).toHaveBeenCalledWith(setTotalCount(4));
+	});
+
+	it.each([
+		["the last page has room", 1, 1, 1, true],
+		["another page is shown", 25, 1, 2, false],
+		["the last page is full", 20, 1, 2, false],
+	])("saveNewItem when %s", async (_, count, page, pageCount, isShown) => {
+		const { saveNewItem } = useDataManager();
+		const apps = Array.from({ length: count }, (_, i) => ({ id: i }));
+		const newApp = { id: "new" };
+		getState.mockReturnValue({
+			appCollection: apps,
+			page,
+			pageSize: PAGE_SIZE,
+			totalCount: 30,
+		});
+		saveNewApp.mockResolvedValue(newApp);
+
+		saveNewItem({ name: "New" });
+		await vi.waitFor(() =>
+			expect(dispatch).toHaveBeenLastCalledWith(setIsLoading(false)),
+		);
+
+		expect(dispatch).toHaveBeenCalledWith(setAppCollection([...apps, newApp]));
+		expect(dispatch).toHaveBeenCalledWith(setTotalCount(31));
+		expect(dispatch).toHaveBeenCalledWith(setPageCount(pageCount));
+		const pageUpdate = setPageContent([...apps, newApp]);
+		if (isShown) {
+			expect(dispatch).toHaveBeenCalledWith(pageUpdate);
+		} else {
+			expect(dispatch).not.toHaveBeenCalledWith(
+				expect.objectContaining({ type: pageUpdate.type }),
+			);
+		}
 	});
 
 	it("updateAllowedTags should update tags and set allowed tags", async () => {
@@ -130,9 +172,21 @@ describe("useDataManager", () => {
 		const tags = [{ id: 1, name: "Tag1" }];
 		updateTagWhiteList.mockResolvedValue(tags);
 
-		await updateAllowedTags(tags);
+		const result = await updateAllowedTags(tags);
 
+		expect(result).toEqual(tags);
 		expect(updateTagWhiteList).toHaveBeenCalledWith(tags);
 		expect(dispatch).toHaveBeenCalledWith(setAllowedTags(tags));
+		expect(dispatch).toHaveBeenLastCalledWith(setIsLoading(false));
+	});
+
+	it("updateAllowedTags should stop loading when the update fails", async () => {
+		const { updateAllowedTags } = useDataManager();
+		updateTagWhiteList.mockRejectedValue(new Error("Update failed"));
+
+		const result = await updateAllowedTags(["Tag1"]);
+
+		expect(result).toBeUndefined();
+		expect(dispatch).toHaveBeenLastCalledWith(setIsLoading(false));
 	});
 });
