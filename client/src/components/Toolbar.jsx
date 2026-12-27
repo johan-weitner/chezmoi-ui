@@ -3,9 +3,7 @@ import classes from "components/Toolbar.module.css";
 import { ICON } from "constants/icons";
 import { nanoid } from "nanoid";
 import { useDispatch } from "react-redux";
-import { MAIN_VIEWS } from "store/store";
-import { setMainView } from "store/store";
-import { useSelector } from "store/store";
+import { MAIN_VIEWS, setMainView, useSelector } from "store/store";
 
 const Toolbar = (props) => {
 	const { setShowAppGroupView } = props;

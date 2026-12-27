@@ -1,4 +1,5 @@
 import { IconDownload } from "@tabler/icons-react";
+
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
 export const mainMenu = {
 	app: [

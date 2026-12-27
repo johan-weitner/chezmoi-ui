@@ -5,7 +5,7 @@ import { Provider } from "react-redux";
 import { store } from "store/store";
 import "@mantine/core/styles.css";
 import "@mantine/spotlight/styles.css";
-import { MantineProvider, createTheme } from "@mantine/core";
+import { createTheme, MantineProvider } from "@mantine/core";
 import { Toaster } from "sonner";
 import { printTitleCard } from "utils/titleCard.js";
 import MainView from "views/MainView/MainView";

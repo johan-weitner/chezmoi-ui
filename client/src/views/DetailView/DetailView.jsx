@@ -7,8 +7,8 @@ import StickyBox from "react-sticky-box";
 import { useSelector } from "store/store";
 import EditView from "views/EditView/EditView";
 import commonCss from "views/MainView/MainView.module.css";
-import DetailViewHeader from "./DetailViewHeader";
 import DetailsBox from "./DetailsBox";
+import DetailViewHeader from "./DetailViewHeader";
 import Legend from "./Legend";
 
 const DetailView = (props) => {

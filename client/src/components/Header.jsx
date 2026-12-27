@@ -3,8 +3,8 @@ import React from "react";
 import { useSelector } from "store/store";
 import GridSpinner from "./GridSpinner";
 import classes from "./Header.module.css";
-import Toolbar from "./Toolbar";
 import logo from "./logo.svg";
+import Toolbar from "./Toolbar";
 
 const Header = (props) => {
 	const { setShowAppGroupView } = props;

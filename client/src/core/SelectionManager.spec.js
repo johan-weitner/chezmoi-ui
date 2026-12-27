@@ -8,6 +8,7 @@ import {
 } from "store/selectors";
 import {
 	getState,
+	mockState,
 	setEditMode,
 	setInReverse,
 	setIsLoading,
@@ -18,7 +19,6 @@ import {
 	setSelectedGroupKey,
 	store,
 } from "store/store";
-import { mockState } from "store/store";
 import { log } from "utils/logger";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { usePageManager } from "./PageManager";

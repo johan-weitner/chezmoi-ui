@@ -1,6 +1,5 @@
 import { Fieldset, TagsInput } from "@mantine/core";
-import { useState } from "react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useSelector } from "store/store";
 import { log } from "utils/logger";
 

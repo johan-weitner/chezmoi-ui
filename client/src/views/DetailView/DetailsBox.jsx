@@ -1,7 +1,7 @@
-import { Badge, Button, Flex, Group, Text, rem } from "@mantine/core";
+import { Badge, Button, Flex, Group, rem, Text } from "@mantine/core";
 import { appModelInstallerFields } from "api/appModel";
-import { EditedIndicator } from "components/Indicator";
 import {
+	EditedIndicator,
 	MarkPopulated,
 	MarkUnPopulated,
 	WarningSign,

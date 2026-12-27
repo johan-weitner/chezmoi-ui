@@ -1,50 +1,49 @@
 .navbar {
-  width: 1184px;
-  height: 45px;
-  background-color: #121516 !important;
-  padding: 0;
-  margin: 10px auto 0 auto;
-
+	width: 1184px;
+	height: 45px;
+	background-color: #121516 !important;
+	padding: 0;
+	margin: 10px auto 0 auto;
 }
 
 .navbarMain {
-  margin-top: 0;
-  z-index: 999;
+	margin-top: 0;
+	z-index: 999;
 }
 
 .navbarLink,
 .navbarLinkActive {
-  text-transform: uppercase;
-  font-weight: normal;
+	text-transform: uppercase;
+	font-weight: normal;
 }
 .navbarLink:hover {
-  border:1px solid #75c0fc;
+	border: 1px solid #75c0fc;
 }
 
 .navbarLinkActive {
-  border:2px solid #75c0fc;
-  box-shadow: inset 5px 5px 20px rgba(0,0,0, 0.5),
-    inset -5px -5px 20px rgba(255,255,255, 0.5);
-  text-shadow:1px 1px 3px rgba(0,0,0, 1.0)
+	border: 2px solid #75c0fc;
+	box-shadow:
+		inset 5px 5px 20px rgba(0, 0, 0, 0.5),
+		inset -5px -5px 20px rgba(255, 255, 255, 0.5);
+	text-shadow: 1px 1px 3px rgba(0, 0, 0, 1);
 }
 
 .navbarLinkActive:hover {
-  border:none;
+	border: none;
 }
 
 .link {
-  width: rem(50px);
-  height: rem(50px);
-  border-radius: var(--mantine-radius-md);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: light-dark(var(--mantine-color-gray-7), var(--mantine-color-dark-0));
-  background-color: transparent;
+	width: rem(50px);
+	height: rem(50px);
+	border-radius: var(--mantine-radius-md);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: light-dark(var(--mantine-color-gray-7), var(--mantine-color-dark-0));
+	background-color: transparent;
 
-  &:hover {
-    background-color: var(--mantine-color-blue-light);
-    color: var(--mantine-color-blue-light-color);
-  }
-
+	&:hover {
+		background-color: var(--mantine-color-blue-light);
+		color: var(--mantine-color-blue-light-color);
+	}
 }

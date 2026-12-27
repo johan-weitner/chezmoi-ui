@@ -11,8 +11,7 @@ import {
 import { getTagId } from "api/fetchApi";
 import { ICON } from "constants/icons";
 import { useClientManager } from "core/ClientManager";
-import { useState } from "react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useSelector } from "store/store";
 
 const TagSection = (props) => {
