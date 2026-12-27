@@ -4,9 +4,12 @@ import { useClientManager } from "core/ClientManager";
 import { ErrorBoundary } from "react-error-boundary";
 import { useHotkeys } from "react-hotkeys-hook";
 import { useDispatch } from "react-redux";
-import { MAIN_VIEWS } from "store/store";
-import { useSelector } from "store/store";
-import { setSelectedGroup, setSelectedGroupKey } from "store/store";
+import {
+	MAIN_VIEWS,
+	setSelectedGroup,
+	setSelectedGroupKey,
+	useSelector,
+} from "store/store";
 import { useGroupManager } from "../../core/GroupManager";
 import List from "./List";
 import commonCss from "./ListView.module.css";

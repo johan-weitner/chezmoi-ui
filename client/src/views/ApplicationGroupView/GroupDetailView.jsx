@@ -3,18 +3,17 @@ import {
 	Card,
 	Container,
 	List,
+	rem,
 	ThemeIcon,
 	Title,
 	Tooltip,
-	rem,
 } from "@mantine/core";
 import { IconArrowLeft, IconPackages, IconTrash } from "@tabler/icons-react";
 import { useClientManager } from "core/ClientManager";
 import { nanoid } from "nanoid";
 import { useDispatch } from "react-redux";
 import StickyBox from "react-sticky-box";
-import { useSelector } from "store/store";
-import { setSelectedGroupId } from "store/store";
+import { setSelectedGroupId, useSelector } from "store/store";
 import s from "./GroupView.module.css";
 
 const GroupDetailView = (props) => {

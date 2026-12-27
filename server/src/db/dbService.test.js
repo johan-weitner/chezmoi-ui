@@ -2,9 +2,8 @@ import { PrismaClient } from "@prisma/client";
 import { describe, expect, it, vi } from "vitest";
 import { log } from "../util/logger.js";
 import { getCount } from "./applicationService.js";
-import { getTagCount } from "./tagService.js";
-
 import { mockApps, mockGroups, mockTags } from "./mockData.js";
+import { getTagCount } from "./tagService.js";
 
 vi.mock("@prisma/client", () => {
 	const PrismaClient = vi.fn().mockImplementation(() => ({

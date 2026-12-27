@@ -1,4 +1,4 @@
-import { Group, SimpleGrid, Text, rem } from "@mantine/core";
+import { Group, rem, SimpleGrid, Text } from "@mantine/core";
 import { useSelector } from "store/store";
 import "../../common.css";
 import FallbackComponent from "components/FallbackComponent";

@@ -1,115 +1,114 @@
 .paginationContainer {
-  margin:20px 0;
+	margin: 20px 0;
 }
 
 .pagination {
-  margin:0 !important;
-  padding:0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
 }
 
 .paginationInfo {
-  margin:0 !important;
-  padding:0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
 }
 
 .cardTitleAddIcon {
-  position: absolute !important;
-  top: 33px;
-  top: 38px !important;
-  right: 24px !important;
-  background-color: transparent !important;
+	position: absolute !important;
+	top: 38px !important;
+	right: 24px !important;
+	background-color: transparent !important;
 }
 
 .active {
-  background-color: #007bff !important;
-  color: white !important;
+	background-color: #007bff !important;
+	color: white !important;
 }
 
 .scrollContainer {
-  text-align: left;
+	text-align: left;
 	overflow: scroll;
 	height: calc(100vh - 150px);
 }
 
 @keyframes glow {
-  from {
-    box-shadow: none;
-    border-color: #999;
-    color: #FFF;
-  }
+	from {
+		box-shadow: none;
+		border-color: #999;
+		color: #fff;
+	}
 
-  to {
-    box-shadow: 0 0 20px #3391ff;
-    border-color: #3391ff;
-    color: #3391ff;
-  }
+	to {
+		box-shadow: 0 0 20px #3391ff;
+		border-color: #3391ff;
+		color: #3391ff;
+	}
 }
 
 .itemBox,
 .itemDetailBox,
 .itemDetailBoxFixed {
-  text-align: left;
-  border-radius: 8px;
-  border: 1px solid #444;
-  background-color: #292929;
-  padding: 10px 25px;
-  margin-bottom: 5px;
-  font-size: 1.2em;
-  cursor: pointer !important;
+	text-align: left;
+	border-radius: 8px;
+	border: 1px solid #444;
+	background-color: #292929;
+	padding: 10px 25px;
+	margin-bottom: 5px;
+	font-size: 1.2em;
+	cursor: pointer !important;
 }
 
 .itemBoxGrey {
-  text-align: left;
-  border-radius: 8px;
-  border: 1px solid #444;
-  background-color: #292929;
-  padding: 10px 25px;
-  margin-bottom: 5px;
-  font-size: 1.2em;
-  cursor: pointer !important;
-  opacity:.5 !important;
+	text-align: left;
+	border-radius: 8px;
+	border: 1px solid #444;
+	background-color: #292929;
+	padding: 10px 25px;
+	margin-bottom: 5px;
+	font-size: 1.2em;
+	cursor: pointer !important;
+	opacity: 0.5 !important;
 }
 
 .itemDetailBox,
 .itemDetailBoxFixed {
-  cursor: default !important;
+	cursor: default !important;
 }
 
 .itemDetailBoxFixed {
-  position: fixed !important;
-  top: 200px !important;
-  left: 0;
+	position: fixed !important;
+	top: 200px !important;
+	left: 0;
 }
 
 .itemBox:hover {
-  animation-duration: .5s;
-  animation-name: glow;
-  animation-iteration-count: 1;
-  animation-fill-mode: forwards;
+	animation-duration: 0.5s;
+	animation-name: glow;
+	animation-iteration-count: 1;
+	animation-fill-mode: forwards;
 }
 
 .selected {
-  padding-left: 10px;
-  padding-bottom: 0;
-  background-color: #3391ff;
-  border-radius: 8px;
-  margin-bottom: 5px;
+	padding-left: 10px;
+	padding-bottom: 0;
+	background-color: #3391ff;
+	border-radius: 8px;
+	margin-bottom: 5px;
 
-  button {
-    margin: 0;
-  }
+	button {
+		margin: 0;
+	}
 }
 
 .modalCard {
-  position:absolute;
-  top:80px;
-  right:0;
-  width:400px;
-  text-align: left;
-  border:5px solid #333;
-  border-radius:10px;
-  background-color:#222 !important;
-  box-shadow: 0px 20px 60px rgba(0,0,0,0.8) !important;
-  z-index:999;
-  padding:0 20px 30px 20px;
+	position: absolute;
+	top: 80px;
+	right: 0;
+	width: 400px;
+	text-align: left;
+	border: 5px solid #333;
+	border-radius: 10px;
+	background-color: #222 !important;
+	box-shadow: 0px 20px 60px rgba(0, 0, 0, 0.8) !important;
+	z-index: 999;
+	padding: 0 20px 30px 20px;
 }

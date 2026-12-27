@@ -9,9 +9,7 @@ export const isColumnEmpty = (column) => {
 export const filterNoInstallerApps = () => {
 	const apps = getState().appCollection;
 	return apps.filter((item) => {
-		if (!appHasInstaller(item)) {
-			return item;
-		}
+		return !appHasInstaller(item);
 	});
 };
 

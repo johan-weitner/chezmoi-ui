@@ -53,5 +53,5 @@ export const isEmptyTagsTable = async () => {
 };
 
 export * from "./applicationService.js";
-export * from "./tagService.js";
 export * from "./groupService.js";
+export * from "./tagService.js";

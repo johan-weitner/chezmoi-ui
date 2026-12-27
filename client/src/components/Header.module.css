@@ -1,74 +1,90 @@
 .header {
-  display: flex;
-  justify-content: flex-start;
-  align-items: left;
-  height: auto;
-  position: relative;
-  top: 0px;
-  left: 0;
-  right: 0;
-  position: fixed;
-  background-color: #121516 !important;
-  z-index: 999;
+	display: flex;
+	justify-content: flex-start;
+	align-items: left;
+	height: auto;
+	top: 0px;
+	left: 0;
+	right: 0;
+	position: fixed;
+	background-color: #121516 !important;
+	z-index: 999;
 
-  h1 {
-    font-family: Roboto, sans-serif;
-    font-weight: normal;
-    padding: 0;
-    margin: 0;
-    background-color: transparent !important;
-  }
+	h1 {
+		font-family: Roboto, sans-serif;
+		font-weight: normal;
+		padding: 0;
+		margin: 0;
+		background-color: transparent !important;
+	}
 }
 
 .innerContainer {
-  width: 100%;
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  background-color: #121516 !important;
-  z-index: 999;
+	width: 100%;
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	background-color: #121516 !important;
+	z-index: 999;
 }
 
 .navbar {
-  background-color: #121516 !important;
-  margin-left: 50px;
+	background-color: #121516 !important;
+	margin-left: 50px;
 }
 
 .headerLogo {
-  width: 1184px;
-  margin: 10px auto 0 auto;
+	width: 1184px;
+	margin: 10px auto 0 auto;
 }
 
 .logoTitle {
-  background-color: #121516 !important;
-  font-family: Segoe UI, Roboto, Helvetica, Arial,
-    sans-serif !important;
-    font-weight:normal !important;
+	background-color: #121516 !important;
+	font-family:
+		Segoe UI,
+		Roboto,
+		Helvetica,
+		Arial,
+		sans-serif !important;
+	font-weight: normal !important;
 }
 
-
 .link {
-  display: block;
-  line-height: 1;
-  padding: rem(8px) rem(12px);
-  border-radius: var(--mantine-radius-sm);
-  text-decoration: none;
-  color: light-dark(var(--mantine-color-gray-7), var(--mantine-color-dark-0));
-  font-size: var(--mantine-font-size-sm);
-  font-weight: 500;
+	display: block;
+	line-height: 1;
+	padding: rem(8px) rem(12px);
+	border-radius: var(--mantine-radius-sm);
+	text-decoration: none;
+	color: light-dark(var(--mantine-color-gray-7), var(--mantine-color-dark-0));
+	font-size: var(--mantine-font-size-sm);
+	font-weight: 500;
 
-  @mixin hover {
-    background-color: light-dark(var(--mantine-color-gray-0), var(--mantine-color-dark-6));
-  }
+	@media (hover: hover) {
+		&:hover {
+			background-color: light-dark(
+				var(--mantine-color-gray-0),
+				var(--mantine-color-dark-6)
+			);
+		}
+	}
 
-  [data-mantine-color-scheme] &[data-active] {
-    background-color: var(--mantine-color-blue-filled);
-    color: var(--mantine-color-white);
-  }
+	@media (hover: none) {
+		&:active {
+			background-color: light-dark(
+				var(--mantine-color-gray-0),
+				var(--mantine-color-dark-6)
+			);
+		}
+	}
+
+	[data-mantine-color-scheme] &[data-active] {
+		background-color: var(--mantine-color-blue-filled);
+		color: var(--mantine-color-white);
+	}
 }
 
 .scrollContainer {
-  overflow-y: scroll;
-  height: calc(100vh - 200px)
+	overflow-y: scroll;
+	height: calc(100vh - 200px);
 }

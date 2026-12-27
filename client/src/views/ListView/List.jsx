@@ -1,7 +1,6 @@
 import { Card } from "@mantine/core";
 import { useClientManager } from "core/ClientManager";
-import React, { useCallback } from "react";
-import { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { useSelector } from "store/store";
 import ListItem from "./ListItem";
 import classes from "./ListView.module.css";

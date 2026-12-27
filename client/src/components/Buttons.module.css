@@ -1,17 +1,16 @@
-
 .cancelBtn {
-  background-color: #555 !important;
+	background-color: #555 !important;
 }
 
 .editBtn,
 .saveBtn {
-  background-color: var(--mantine-color-blue-filled) !important;
+	background-color: var(--mantine-color-blue-filled) !important;
 }
 
 .deleteBtn {
-  background-color: #933 !important;
+	background-color: #933 !important;
 }
 
 .greenBtn {
-  background-color: #393 !important;
+	background-color: #393 !important;
 }

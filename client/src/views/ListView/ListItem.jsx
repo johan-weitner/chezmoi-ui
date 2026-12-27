@@ -1,9 +1,9 @@
-import { Text, rem } from "@mantine/core";
+import { rem, Text } from "@mantine/core";
 import FallbackComponent from "components/FallbackComponent";
 import { EditedIndicator } from "components/Indicator";
 import { ICON } from "constants/icons";
 import { useGroupManager } from "core/GroupManager";
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 import { MAIN_VIEWS, useSelector } from "store/store";
 import classes from "./ListView.module.css";

@@ -1,148 +1,146 @@
 body {
-  background-color: #121516 !important;
+	background-color: #121516 !important;
 }
 
 #root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
-  background-color: #121516;
+	max-width: 1280px;
+	margin: 0 auto;
+	padding: 2rem;
+	text-align: center;
+	background-color: #121516;
 }
 
-
-
 .appShellHeader {
-  position: relative !important;
-  padding: 0 20px;
-  margin: 0;
+	position: relative !important;
+	padding: 0 20px;
+	margin: 0;
 }
 
 .mainHeader {
-  width: 100%;
-  background-color: #933 !important;
-  padding: 20px !important;
-
+	width: 100%;
+	background-color: #933 !important;
+	padding: 20px !important;
 }
 
 .appShellMain {
-  margin-top: -10px;
+	margin-top: -10px;
 }
 
 .logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
+	height: 6em;
+	padding: 1.5em;
+	will-change: filter;
+	transition: filter 300ms;
 }
 
 .logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
+	filter: drop-shadow(0 0 2em #646cffaa);
 }
 
 .logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+	filter: drop-shadow(0 0 2em #61dafbaa);
 }
 
 @keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
+	from {
+		transform: rotate(0deg);
+	}
 
-  to {
-    transform: rotate(360deg);
-  }
+	to {
+		transform: rotate(360deg);
+	}
 }
 
 .card {
-  padding: 2em;
+	padding: 2em;
 }
 
 .read-the-docs {
-  color: #888;
+	color: #888;
 }
 
 .tagify {
-  width: 100%;
-  background-color: #262a2b;
-  border-radius: 4px;
-  border-color: #FFF;
+	width: 100%;
+	background-color: #262a2b;
+	border-radius: 4px;
+	border-color: #fff;
 }
 
 .tagify__input {
-  width: 100%;
-  background-color: #262a2b;
+	width: 100%;
+	background-color: #262a2b;
 }
 
 .tagify__tag {
-  border: 1px solid #FFF;
-  border-radius: 3px;
+	border: 1px solid #fff;
+	border-radius: 3px;
 }
 
 .mantine-Modal-content {
-  border: 5px solid #333;
+	border: 5px solid #333;
 }
 
 .mantine-Modal-content,
 .mantine-Modal-body {
-  background-color: #222 !important;
-  color: #FFF;
-  position: absolute;
-  top: 120px;
-  width: 1000px;
-  height:auto;
+	background-color: #222 !important;
+	color: #fff;
+	position: absolute;
+	top: 120px;
+	width: 1000px;
+	height: auto;
 }
 
 .mantine-Modal-root,
 .mantine-Modal-content,
 .mantine-Modal-inner,
 .mantine-Modal-body {
-  height: 90vh !important;
-  max-height:1500px !important;
-  border-radius: 20px !important;
+	height: 90vh !important;
+	max-height: 1500px !important;
+	border-radius: 20px !important;
 }
 
 .mantine-Modal-body {
-  margin-top: -80px !important;
-  padding-top: 0 !important;
+	margin-top: -80px !important;
+	padding-top: 0 !important;
 }
 
 fieldset {
-  background-color:#272728 !important;
-  margin:0 0 20px 0;
-  box-shadow: 10px 10px 20px rgba(0,0,0,0.3);
+	background-color: #272728 !important;
+	margin: 0 0 20px 0;
+	box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.3);
 
-  legend {
-    font-size:2rem !important;
-    text-shadow: 5px 5px 25px rgba(0,0,0,1.0);
-  }
+	legend {
+		font-size: 2rem !important;
+		text-shadow: 5px 5px 25px rgba(0, 0, 0, 1);
+	}
 
-  button {
-    box-shadow: 10px 10px 20px rgba(0,0,0,1.0);
-  }
+	button {
+		box-shadow: 10px 10px 20px rgba(0, 0, 0, 1);
+	}
 }
 
 kbd {
-  box-shadow: 5px 5px 10px rgba(0,0,0,0.5);
+	box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.5);
 }
 
 .mantine-Menu-dropdown {
-  background-color: #222 !important;
-  color: #FFF;
-  box-shadow:20px 20px 40px rgba(0,0,0,0.4)
+	background-color: #222 !important;
+	color: #fff;
+	box-shadow: 20px 20px 40px rgba(0, 0, 0, 0.4);
 }
 
 .debugTable {
-  background-color: #333;
-  color: #FFF;
-  border: 1px solid #FFF;
-  border-collapse: collapse;
-  width: 100%;
-  margin-bottom:40px;
+	background-color: #333;
+	color: #fff;
+	border: 1px solid #fff;
+	border-collapse: collapse;
+	width: 100%;
+	margin-bottom: 40px;
 
-  th, td {
-    border: 1px solid #FFF;
-    padding: 0.5em;
-    width:20%;
-  }
+	th,
+	td {
+		border: 1px solid #fff;
+		padding: 0.5em;
+		width: 20%;
+	}
 }

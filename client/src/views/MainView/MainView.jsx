@@ -1,9 +1,9 @@
 import {
 	Container,
 	Group,
+	rem,
 	SimpleGrid,
 	Text,
-	rem,
 	useMantineTheme,
 } from "@mantine/core";
 import { IconDownload } from "@tabler/icons-react";

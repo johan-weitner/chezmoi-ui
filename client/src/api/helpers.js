@@ -48,7 +48,7 @@ export const mapEntityToDb = (app) => {
 		done: app.done,
 		edited: true,
 	};
-	Object.keys(app).map((key) => {
+	Object.keys(app).forEach((key) => {
 		if (validKeys.includes(key)) {
 			entity[key] = app[key];
 		}

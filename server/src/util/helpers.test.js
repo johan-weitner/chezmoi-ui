@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { getStringArray, nullCheck } from "./helpers";
+
 describe("getStringArray", () => {
 	it("should return an array of strings", () => {
 		const arr = [{ name: "John" }, { name: "Jane" }, { name: "Doe" }];

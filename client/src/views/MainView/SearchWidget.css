@@ -1,45 +1,43 @@
 .searchWidgetContainer {
-  background-color:#2e2e2e;
-  padding:10px 10px 20px 10px;
+	background-color: #2e2e2e;
+	padding: 10px 10px 20px 10px;
 }
 
 .searchWidget {
-  position:absolute;
-  top:70px;
-  left:-310px;
-  border-radius:20px !important;
-  color:#FFF !important;
-  background-color:#2e2e2e;
-  padding:20px 10px 20px 10px;
-  width:520px;
+	position: absolute;
+	top: 70px;
+	left: -310px;
+	border-radius: 20px !important;
+	color: #fff !important;
+	background-color: #2e2e2e;
+	padding: 20px 10px 20px 10px;
+	width: 520px;
 
-  .wrapper {
-    box-shadow:20px 20px 40px rgba(0,0,0,0.2);
-  }
-
+	.wrapper {
+		box-shadow: 20px 20px 40px rgba(0, 0, 0, 0.2);
+	}
 }
 
 .searchWidgetHeader {
-  border-color:#111 !important;
-  border-radius:10px;
-  width:100% !important;
+	border-color: #111 !important;
+	border-radius: 10px;
+	width: 100% !important;
 
-  input {
-    color:#FFF !important;
-    border-radius:20px !important;
-    height:60px;
-    box-shadow:20px 20px 40px rgba(0,0,0,0.2);
-  }
+	input {
+		color: #fff !important;
+		border-radius: 20px !important;
+		height: 60px;
+		box-shadow: 20px 20px 40px rgba(0, 0, 0, 0.2);
+	}
 
-  div {
-    border-color:#111 !important;
-    border-radius:20px;
-    box-shadow:10px 10px 20px rgba(0,0,0,0.2);
-  }
-
+	div {
+		border-color: #111 !important;
+		border-radius: 20px;
+		box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.2);
+	}
 }
 
 .searchWidget *:hover,
 .searchWidget *:active {
-    cursor:pointer;
+	cursor: pointer;
 }

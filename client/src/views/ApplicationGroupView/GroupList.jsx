@@ -1,4 +1,4 @@
-import { Card, List, ThemeIcon, Title, rem } from "@mantine/core";
+import { Card, List, rem, ThemeIcon, Title } from "@mantine/core";
 import { nanoid } from "nanoid";
 import { useSelector } from "store/store";
 import "../../common.css";

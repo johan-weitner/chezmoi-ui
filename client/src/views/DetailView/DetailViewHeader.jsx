@@ -1,4 +1,4 @@
-import { Group, Text, rem } from "@mantine/core";
+import { Group, rem, Text } from "@mantine/core";
 import { ICON } from "constants/icons";
 import commonCss from "views/MainView//MainView.module.css";
 
