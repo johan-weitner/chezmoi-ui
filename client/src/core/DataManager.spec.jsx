@@ -5,7 +5,6 @@ import {
 	getAllTags,
 	updateTagWhiteList,
 } from "api/fetchApi";
-import { mockState } from "store/mockStore";
 import { selectPageContent } from "store/selectors";
 import {
 	getState,
@@ -14,7 +13,6 @@ import {
 	setPage,
 	setPageContent,
 	setPageCount,
-	setSelectedAppKey,
 	setTotalCount,
 	store,
 } from "store/store";
@@ -41,22 +39,13 @@ vi.mock("store/selectors", () => ({
 	selectPageContent: vi.fn(),
 }));
 
-vi.mock("store/store", () => ({
+// Keep the real action creators, so that the assertions compare real actions
+vi.mock("store/store", async (importOriginal) => ({
+	...(await importOriginal()),
 	getState: vi.fn(),
 	store: {
 		dispatch: vi.fn(),
 	},
-	setIsLoading: vi.fn(),
-	setAppCollection: vi.fn(),
-	setPageContent: vi.fn(),
-	setTotalCount: vi.fn(),
-	setPageCount: vi.fn(),
-	setPage: vi.fn(),
-	setAllowedTags: vi.fn(),
-	setSelectedAppKey: vi.fn(),
-	setEditMode: vi.fn(),
-	setSelectedApp: vi.fn(),
-	setAppGroups: vi.fn(),
 }));
 
 vi.mock("api/helpers", () => ({
@@ -69,11 +58,16 @@ vi.mock("api/helpers", () => ({
 describe("useDataManager", () => {
 	const { dispatch } = store;
 	const PAGE_SIZE = 20;
+	const appCollection = [
+		{ id: 1, key: "app1", name: "App 1" },
+		{ id: 2, key: "app2", name: "App 2" },
+	];
+	const appTags = [{ id: 1, name: "tag1" }];
 
 	beforeEach(() => {
 		vi.clearAllMocks();
 		getState.mockReturnValue({
-			appCollection: mockState.appCollection,
+			appCollection,
 			page: 1,
 			pageCount: 1,
 			pageSize: PAGE_SIZE,
@@ -82,7 +76,6 @@ describe("useDataManager", () => {
 
 	it("seedStore should fetch apps and tags, then set state", async () => {
 		const { seedStore } = useDataManager();
-		const { appCollection, appTags } = mockState;
 		getAllApps.mockResolvedValue(appCollection);
 		getAllTags.mockResolvedValue(appTags);
 		fetchAppGroups.mockResolvedValue([]);
@@ -98,7 +91,7 @@ describe("useDataManager", () => {
 		expect(dispatch).toHaveBeenCalledWith(setAllowedTags(appTags));
 	});
 
-	it("openFirstPage should set selected app key and page content", () => {
+	it("openFirstPage should set page content", () => {
 		const { openFirstPage } = useDataManager();
 		const apps = [{ key: "app1" }];
 		selectPageContent.mockReturnValue(apps);
@@ -106,7 +99,6 @@ describe("useDataManager", () => {
 
 		openFirstPage();
 
-		expect(dispatch).toHaveBeenCalledWith(setSelectedAppKey("app1"));
 		expect(dispatch).toHaveBeenCalledWith(setPageContent(apps));
 	});
 

@@ -79,7 +79,7 @@ describe("export.js", () => {
 			const result = await getInstallDoctorExport();
 
 			expect(getGroupedApplications).toHaveBeenCalled();
-			expect(log.info).toHaveBeenCalledWith("Groups: ", mockGroups.length);
+			expect(log.debug).toHaveBeenCalledWith("Groups: ", mockGroups.length);
 			expect(result).toEqual({
 				softwareGroups: [
 					{
